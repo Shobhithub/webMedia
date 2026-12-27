@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.0 0.0% 100.0%;
+    --foreground: 202.5 32.0% 9.8%;
+    --card: 0.0 0.0% 100.0%;
+    --card-foreground: 202.5 32.0% 9.8%;
+    --popover: 0.0 0.0% 100.0%;
+    --popover-foreground: 202.5 32.0% 9.8%;
+    --primary: 167.1 100.0% 32.9%;
+    --primary-foreground: 0.0 0.0% 100.0%;
+    --secondary: 216.0 20.0% 95.1%;
+    --secondary-foreground: 202.5 32.0% 9.8%;
+    --muted: 216.0 20.0% 95.1%;
+    --muted-foreground: 202.2 11.7% 45.3%;
+    --accent: 180.0 5.3% 96.3%;
+    --accent-foreground: 202.5 32.0% 9.8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 200.0 15.8% 92.5%;
+    --input: 200.0 15.8% 92.5%;
+    --ring: 167.1 100.0% 32.9%;
+    --radius: 0.65rem;
+    --wa-panel: 216.0 20.0% 95.1%;
+    --wa-wallpaper: 36.9 28.9% 91.2%;
+    --wa-out: 111.4 91.3% 91.0%;
+    --wa-in: 0.0 0.0% 100.0%;
+  }
+
+  .dark {
+    --background: 202.5 32.0% 9.8%;
+    --foreground: 200.0 15.8% 92.5%;
+    --card: 202.5 32.0% 9.8%;
+    --card-foreground: 200.0 15.8% 92.5%;
+    --popover: 202.5 32.0% 9.8%;
+    --popover-foreground: 200.0 15.8% 92.5%;
+    --primary: 167.1 100.0% 32.9%;
+    --primary-foreground: 0.0 0.0% 100.0%;
+    --secondary: 202.1 22.9% 16.3%;
+    --secondary-foreground: 200.0 15.8% 92.5%;
+    --muted: 202.1 22.9% 16.3%;
+    --muted-foreground: 203.1 12.0% 57.6%;
+    --accent: 202.5 22.2% 21.2%;
+    --accent-foreground: 200.0 15.8% 92.5%;
+    --destructive: 0 62.8% 40.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 203.3 20.9% 16.9%;
+    --input: 203.3 20.9% 16.9%;
+    --ring: 167.1 100.0% 32.9%;
+    --wa-panel: 202.1 22.9% 16.3%;
+    --wa-wallpaper: 204.0 40.5% 7.3%;
+    --wa-out: 168.9 100.0% 18.0%;
+    --wa-in: 202.1 22.9% 16.3%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  /* Visible focus for keyboard users */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.4) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.4);
+    border-radius: 9999px;
+  }
+}
