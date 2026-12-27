@@ -16,6 +16,10 @@ const config: Config = {
     extend: {
       colors: {
         border: "hsl(var(--border))",
+        "wa-panel": "hsl(var(--wa-panel))",
+        "wa-wallpaper": "hsl(var(--wa-wallpaper))",
+        "wa-out": "hsl(var(--wa-out))",
+        "wa-in": "hsl(var(--wa-in))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",

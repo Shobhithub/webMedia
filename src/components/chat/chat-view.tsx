@@ -471,7 +471,7 @@ export function ChatView(props: ChatViewProps) {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <header className="flex items-center gap-3 border-b bg-background px-3 py-3 sm:px-4">
+      <header className="flex items-center gap-3 bg-wa-panel px-3 py-2.5 sm:px-4">
         <Link href="/chats" className="rounded-md p-2 hover:bg-accent md:hidden" aria-label="Back to conversations">
           <ArrowLeft className="h-5 w-5" />
         </Link>
@@ -507,7 +507,7 @@ export function ChatView(props: ChatViewProps) {
         </div>
       ) : null}
 
-      <div ref={listRef} onScroll={loadMoreIfTop} className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-6" tabIndex={-1}>
+      <div ref={listRef} onScroll={loadMoreIfTop} className="min-h-0 flex-1 overflow-y-auto bg-wa-wallpaper bg-[radial-gradient(hsl(var(--muted-foreground)/0.07)_1px,transparent_1px)] [background-size:18px_18px] px-3 py-4 sm:px-8" tabIndex={-1}>
         {hasMore ? (
           <div className="mb-4 flex justify-center">
             <Button variant="outline" size="sm" onClick={loadOlder} disabled={loadingOlder}>
@@ -521,13 +521,15 @@ export function ChatView(props: ChatViewProps) {
             <p>Say hello to start the conversation.</p>
           </div>
         ) : (
-          <ol className="flex flex-col gap-3" aria-label="Messages">
+          <ol className="flex flex-col gap-1" aria-label="Messages">
             {messages.map((m, i) => {
               const prev = messages[i - 1];
               const showSender = !prev || prev.sender_id !== m.sender_id || conversation.type === "group";
+              const gap = showSender ? "mt-2" : "";
               return (
                 <MessageItem
                   key={m.id}
+                  className={gap}
                   message={m}
                   mine={m.sender_id === meId}
                   showSender={showSender}

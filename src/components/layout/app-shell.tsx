@@ -29,24 +29,24 @@ export function AppShell({ me, conversations, livekitReady, children }: Props) {
 
   return (
     <CallProvider userId={me.id}>
-      <div className="flex h-dvh overflow-hidden bg-background">
+      <div className="flex h-dvh overflow-hidden bg-background md:bg-wa-wallpaper">
         <aside
           aria-label="Sidebar"
           className={cn(
-            "h-full w-full flex-col border-r md:flex md:w-80 md:shrink-0 lg:w-96",
+            "h-full w-full flex-col border-r bg-background md:flex md:w-80 md:shrink-0 lg:w-[26rem]",
             listOnly ? "flex" : "hidden",
           )}
         >
-          <header className="flex items-center justify-between gap-2 border-b px-4 py-3">
-            <Link href="/chats" className="flex items-center gap-2 font-semibold">
-              <MessageCircle className="h-5 w-5 text-primary" aria-hidden /> webMedia
+          <header className="flex items-center justify-between gap-2 bg-wa-panel px-4 py-2.5">
+            <Link href="/chats" className="flex items-center gap-2 text-lg font-semibold">
+              <MessageCircle className="h-6 w-6 text-primary" aria-hidden /> webMedia
             </Link>
             <div className="flex items-center gap-1">
               <NewConversationDialog />
             </div>
           </header>
           <ConversationList initial={conversations} meId={me.id} />
-          <footer className="flex items-center gap-2 border-t p-3">
+          <footer className="flex items-center gap-2 bg-wa-panel px-3 py-2">
             <Link href="/profile" className="flex min-w-0 flex-1 items-center gap-2 rounded-md p-1 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold" aria-hidden>
                 {initials(me.displayName)}

@@ -20,10 +20,11 @@ interface Props {
   onDelete: (id: string) => void;
   onRetry?: (id: string) => void;
   onDiscard?: (id: string) => void;
+  className?: string;
 }
 
 /** One message bubble. Text is rendered as plain React text: never as HTML. */
-export function MessageItem({ message, mine, showSender, seen, onEdit, onDelete, onRetry, onDiscard }: Props) {
+export function MessageItem({ message, mine, showSender, seen, onEdit, onDelete, onRetry, onDiscard, className }: Props) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(message.content);
   const [saving, setSaving] = useState(false);
@@ -43,18 +44,18 @@ export function MessageItem({ message, mine, showSender, seen, onEdit, onDelete,
   }
 
   return (
-    <li className={cn("group flex gap-2", mine ? "flex-row-reverse" : "flex-row")}>
+    <li className={cn("group flex gap-2", mine ? "flex-row-reverse" : "flex-row", className)}>
       {!mine ? (
         <div className={cn("mt-1 h-8 w-8 shrink-0 rounded-full bg-muted text-center text-xs leading-8 font-medium", !showSender && "invisible")} aria-hidden>
           {initials(name)}
         </div>
       ) : null}
-      <div className={cn("flex max-w-[85%] flex-col sm:max-w-[70%]", mine ? "items-end" : "items-start")}>
+      <div className={cn("flex max-w-[85%] flex-col sm:max-w-[65%]", mine ? "items-end" : "items-start")}>
         {showSender && !mine ? <span className="mb-0.5 px-1 text-xs text-muted-foreground">{name}</span> : null}
         <div
           className={cn(
-            "rounded-2xl px-3 py-2 text-sm shadow-sm",
-            mine ? "rounded-br-sm bg-primary text-primary-foreground" : "rounded-bl-sm bg-muted",
+            "relative rounded-lg px-2.5 pb-1.5 pt-1.5 text-[14.2px] text-foreground shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]",
+            mine ? "rounded-tr-none bg-wa-out" : "rounded-tl-none bg-wa-in",
             message.local?.status === "sending" && "opacity-70",
             message.local?.status === "failed" && "ring-2 ring-destructive",
           )}

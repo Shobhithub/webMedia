@@ -26,7 +26,7 @@ export function Composer({ value, onChange, file, onFile, onSend, onTyping, disa
   const tooLong = value.length > MAX_MESSAGE_LENGTH;
 
   return (
-    <div className="border-t bg-background p-3">
+    <div className="bg-wa-panel px-3 py-2">
       {error ? <p role="alert" className="mb-2 text-sm text-destructive">{error}</p> : null}
       {file ? (
         <div className="mb-2 flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-2 text-sm">
@@ -39,7 +39,7 @@ export function Composer({ value, onChange, file, onFile, onSend, onTyping, disa
         </div>
       ) : null}
       <form
-        className="flex items-end gap-2"
+        className="flex items-end gap-1.5"
         onSubmit={(e) => {
           e.preventDefault();
           if (canSend && !tooLong) onSend();
@@ -57,10 +57,10 @@ export function Composer({ value, onChange, file, onFile, onSend, onTyping, disa
             onFile(f);
           }}
         />
-        <Button type="button" variant="ghost" size="icon" disabled={disabled} onClick={() => fileInput.current?.click()} aria-label={`Attach file (max ${Math.round(maxBytes / (1024 * 1024))} MB)`} title={`Attach file (max ${Math.round(maxBytes / (1024 * 1024))} MB)`}>
+        <Button type="button" variant="ghost" size="icon" className="h-11 w-11 shrink-0 rounded-full" disabled={disabled} onClick={() => fileInput.current?.click()} aria-label={`Attach file (max ${Math.round(maxBytes / (1024 * 1024))} MB)`} title={`Attach file (max ${Math.round(maxBytes / (1024 * 1024))} MB)`}>
           <Paperclip />
         </Button>
-        <div className="flex-1">
+        <div className="flex-1 rounded-3xl bg-background shadow-sm">
           <label htmlFor="composer" className="sr-only">Message</label>
           <textarea
             id="composer"
@@ -80,7 +80,7 @@ export function Composer({ value, onChange, file, onFile, onSend, onTyping, disa
             placeholder="Write a message — Enter to send, Shift+Enter for a new line"
             disabled={disabled}
             aria-invalid={tooLong}
-            className="max-h-40 min-h-[40px] w-full resize-y rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+            className="max-h-40 min-h-[42px] w-full resize-y rounded-3xl border-0 bg-transparent px-4 py-2.5 text-[15px] focus-visible:outline-none focus-visible:ring-0 disabled:opacity-50"
           />
           {value.length > MAX_MESSAGE_LENGTH * 0.9 ? (
             <p className={`mt-1 text-right text-xs ${tooLong ? "text-destructive" : "text-muted-foreground"}`}>
@@ -88,7 +88,7 @@ export function Composer({ value, onChange, file, onFile, onSend, onTyping, disa
             </p>
           ) : null}
         </div>
-        <Button type="submit" size="icon" disabled={!canSend || tooLong} aria-label="Send message">
+        <Button type="submit" size="icon" className="h-11 w-11 shrink-0 rounded-full" disabled={!canSend || tooLong} aria-label="Send message">
           <Send />
         </Button>
       </form>
